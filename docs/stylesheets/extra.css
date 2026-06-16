@@ -1,0 +1,31 @@
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #fe0000;
+  --md-primary-fg-color--light: #ff6666;
+  --md-primary-fg-color--dark: #cc0000;
+  --md-accent-fg-color: #cc0000;
+  --md-accent-fg-color--transparent: #fe00001a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #fe0000;
+  --md-primary-fg-color--light: #ff6666;
+  --md-primary-fg-color--dark: #cc0000;
+  --md-accent-fg-color: #ff6666;
+  --md-accent-fg-color--transparent: #fe00001a;
+}
+
+:root > * {
+  --md-footer-bg-color: #fe0000;
+  --md-footer-bg-color--dark: #cc0000;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.6rem;
+}
+
+.md-nav__button.md-logo img,
+.md-nav__title .md-nav__button.md-logo svg {
+  height: 3.8rem;
+}
