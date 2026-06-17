@@ -1,6 +1,6 @@
 # Overview
 
-**BasataNFC** is an iOS Swift Package that wraps Core NFC and vendor-specific card libraries to read and write prepaid smart cards used in Egypt (electricity and gas).
+**BasataNFC** is an iOS XCFramework SDK that wraps Core NFC and vendor-specific card libraries to read and write prepaid smart cards used in Egypt (electricity and gas). Integration requires adding `BasataNFC.xcframework` and `ESMCIOSRAWLibrary.xcframework` to your Xcode project.
 
 ## Architecture
 

@@ -11,7 +11,9 @@ BasataPay/
 │   ├── Info.plist                # NFC AIDs + formats
 │   ├── BasataPay.entitlements    # NFC capability
 │   └── Base.lproj/Main.storyboard
-├── BasataNFC/                    # Local SDK package (../BasataNFC)
+├── Frameworks/
+│   ├── BasataNFC.xcframework
+│   └── ESMCIOSRAWLibrary.xcframework
 └── docs/                         # This documentation
 ```
 
@@ -93,13 +95,14 @@ See [Info.plist Configuration](configuration/info-plist.md).
 
 `BasataPay.entitlements` includes NFC reader session formats.
 
-### Package dependency
+### Framework dependencies
 
-BasataNFC is linked as a local Swift package:
+The sample links both XCFrameworks directly in the app target:
 
-```
-../BasataNFC
-```
+- `BasataNFC.xcframework`
+- `ESMCIOSRAWLibrary.xcframework`
+
+See [Installation](getting-started/installation.md) for how to add them to your own project.
 
 ## Running the sample
 

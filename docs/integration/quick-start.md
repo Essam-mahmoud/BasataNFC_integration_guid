@@ -122,7 +122,7 @@ sequenceDiagram
 
 Before running this code:
 
-- [ ] BasataNFC package added to target
+- [ ] `BasataNFC.xcframework` and `ESMCIOSRAWLibrary.xcframework` added to app target
 - [ ] [Info.plist](../configuration/info-plist.md) configured with all 12 AIDs
 - [ ] [Entitlements](../configuration/entitlements.md) include NFC formats
 - [ ] Testing on a **physical iPhone**

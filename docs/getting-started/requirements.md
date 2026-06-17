@@ -4,7 +4,7 @@
 
 | Requirement | Value |
 |-------------|-------|
-| **Minimum iOS** | 15.6 (SDK package); recommend **iOS 17+** for latest Xcode |
+| **Minimum iOS** | 15.6 (BasataNFC.xcframework); recommend **iOS 17+** for latest Xcode |
 | **Language** | Swift 5.9+ |
 | **Xcode** | 15 or later |
 | **Device** | Physical iPhone with NFC (NFC does **not** work in Simulator) |

@@ -13,7 +13,7 @@ Welcome to the **BasataNFC** iOS SDK integration guide. This documentation expla
 
 | Step | Documentation |
 |------|---------------|
-| 1. Add the SDK | [Installation](getting-started/installation.md) |
+| 1. Add `BasataNFC.xcframework` + `ESMCIOSRAWLibrary.xcframework` | [Installation](getting-started/installation.md) |
 | 2. Configure `Info.plist` | [Info.plist](configuration/info-plist.md) |
 | 3. Enable entitlements | [Entitlements](configuration/entitlements.md) |
 | 4. Implement read/write | [Quick Start](integration/quick-start.md) |

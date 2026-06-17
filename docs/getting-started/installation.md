@@ -1,44 +1,30 @@
 # Installation
 
-BasataNFC is distributed as a **Swift Package**. After purchasing the SDK, you will receive access to the package (local path, private Git repository, or binary distribution as agreed with Basata).
+BasataNFC is distributed as **XCFrameworks**. After purchasing the SDK, you will receive:
 
-## Option 1: Local Swift Package (development / sample)
+| File | Description |
+|------|-------------|
+| `BasataNFC.xcframework` | Main SDK — NFC read/write and merged vendor libraries |
+| `ESMCIOSRAWLibrary.xcframework` | ESMC (El Masria) card support — **required** alongside BasataNFC |
 
-Used in the BasataPay sample app:
+You do **not** need Swift Package Manager or a separate package download. Add both `.xcframework` files directly to your Xcode project.
 
-1. Place the `BasataNFC` folder next to your Xcode project (or at a known path).
-2. In Xcode, open your project → **File → Add Package Dependencies…**
-3. Click **Add Local…** and select the `BasataNFC` directory.
-4. Add the **BasataNFC** product to your app target.
+## Add the frameworks to your project
 
-Your `project.pbxproj` will reference:
+1. Copy `BasataNFC.xcframework` and `ESMCIOSRAWLibrary.xcframework` into your project (for example, a `Frameworks/` folder next to your `.xcodeproj`).
+2. In Xcode, open your app project.
+3. Drag **both** `.xcframework` files into the Project Navigator, or use **File → Add Files to "YourApp"…** and select them.
+4. In the add dialog:
+   - Check **Copy items if needed** (recommended).
+   - Add the files to your **app target**.
+5. Select your app target → **General** → **Frameworks, Libraries, and Embedded Content**.
+6. Confirm both frameworks are listed:
+   - `BasataNFC.xcframework`
+   - `ESMCIOSRAWLibrary.xcframework`
+7. Set **Embed** to **Embed & Sign** for both frameworks.
 
-```
-relativePath = ../BasataNFC;
-```
-
-## Option 2: Remote Git repository (production)
-
-1. In Xcode: **File → Add Package Dependencies…**
-2. Enter the private Git URL provided by Basata.
-3. Select the version or branch specified in your license agreement.
-4. Add **BasataNFC** to your app target.
-
-## Option 3: Manual Package.swift
-
-If you use a workspace with `Package.swift`:
-
-```swift
-dependencies: [
-    .package(path: "../BasataNFC")
-],
-targets: [
-    .target(
-        name: "YourApp",
-        dependencies: ["BasataNFC"]
-    )
-]
-```
+!!! warning "Both frameworks are required"
+    `ESMCIOSRAWLibrary.xcframework` must be included in your project alongside `BasataNFC.xcframework`. ESMC (El Masria) card support will not work if it is missing.
 
 ## Import in Swift
 
@@ -46,20 +32,20 @@ targets: [
 import BasataNFC
 ```
 
-## Package contents
+## What is included
 
-The SDK bundles these binary frameworks (included automatically):
+Vendor libraries are bundled inside the XCFrameworks — you do not add them separately:
 
-| Framework | Purpose |
-|-----------|---------|
-| `GPIElectricityLib` | Giza Power electricity cards |
-| `ElectricityLib` | Elsewedy electricity cards |
-| `ESMCIOSRAWLibrary` | ESMC (El Masria) cards |
-| `GASEMGlib` | Gas prepaid cards |
+| Previously separate library | Now included in |
+|-----------------------------|-----------------|
+| `GPIElectricityLib` | `BasataNFC.xcframework` |
+| `ElectricityLib` | `BasataNFC.xcframework` |
+| `GASEMGlib` | `BasataNFC.xcframework` |
+| `ESMCIOSRAWLibrary` | `ESMCIOSRAWLibrary.xcframework` (add beside BasataNFC) |
 
 ## Next steps
 
-After adding the package:
+After adding both frameworks:
 
 1. [Configure Info.plist](../configuration/info-plist.md)
 2. [Configure entitlements](../configuration/entitlements.md)
